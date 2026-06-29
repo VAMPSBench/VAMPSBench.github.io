@@ -1499,8 +1499,8 @@ img {
   max-width: 100%;
 }
 
-.figure-inline-sm {
-  max-width: 380px;
+.trajectory-step .figure-inline {
+  max-width: 680px;
   margin: 0 auto;
 }
 

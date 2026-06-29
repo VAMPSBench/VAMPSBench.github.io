@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="VAMPS tests whether LLMs can construct useful plots and ground answers in visualization — 1,168 bilingual Iranian exam MCQs in English and Persian.">
+  <meta name="description" content="VAMPS tests whether LLMs can construct useful plots and ground answers in visualization — 1,168 bilingual Konkour MCQs in English and Persian.">
   <meta name="author" content="Amirhossein Dabiriaghdam, Shayan Vassef, et al.">
   <meta name="theme-color" content="#2C1654">
   <meta property="og:title" content="VAMPS">
@@ -176,7 +176,7 @@
 
         <figure class="figure figure-medium">
           <img src="assets/images/fig2_dataset.png" alt="VAMPS dataset construction pipeline and graph-mediated task families" loading="lazy">
-          <figcaption><strong>Figure 2.</strong> Iranian exam seed collection, bilingual verification, synthetic expansion, and representative task families (intersections, inverses, asymptotes, extrema).</figcaption>
+          <figcaption><strong>Figure 2.</strong> Konkour seed collection, bilingual verification, synthetic expansion, and representative task families (intersections, inverses, asymptotes, extrema).</figcaption>
         </figure>
 
         <h3 class="subsection-title">Question Samples</h3>
@@ -201,7 +201,7 @@
 
             <div class="trajectory-step">
               <span class="step-label">2 · Generated screenshot</span>
-              <figure class="figure-inline figure-inline-sm">
+              <figure class="figure-inline">
                 <img src="assets/images/q186_screenshot.png" alt="Desmos plot of f(x)=2x√(4−x²) with labeled extremum at (−1.414, −4)" loading="lazy">
               </figure>
             </div>
@@ -215,8 +215,8 @@
         </div>
 
         <div class="task-pills">
-          <span class="task-pill">Iranian Exam · English <em>218</em></span>
-          <span class="task-pill">Iranian Exam · Persian <em>218</em></span>
+          <span class="task-pill">Konkour · English <em>218</em></span>
+          <span class="task-pill">Konkour · Persian <em>218</em></span>
           <span class="task-pill">Synthetic · English <em>366</em></span>
           <span class="task-pill">Synthetic · Persian <em>366</em></span>
         </div>
@@ -246,7 +246,7 @@
       <div class="container">
         <h2 class="section-title">Results</h2>
         <p class="section-lead">
-          On the Iranian exam subset, R1 analytical solving consistently beats R2 tool-enabled solving.
+          On the Konkour subset, R1 analytical solving consistently beats R2 tool-enabled solving.
           Claude Opus 4.7 leads across all regimes; GPT-5.4 drops 23+ points from R1 to R2 despite strong symbolic ability.
         </p>
 
@@ -280,7 +280,7 @@
     <section id="leaderboard" class="section">
       <div class="container">
         <h2 class="section-title">Leaderboard</h2>
-        <p class="section-lead">Iranian exam-subset accuracy for all 18 evaluated models. Judge = VLM-as-judge filtered R2 accuracy.</p>
+        <p class="section-lead">Konkour subset accuracy for all 18 evaluated models. Judge = VLM-as-judge filtered R2 accuracy.</p>
 
         <div id="leaderboard-full" class="leaderboard">
           <div class="leaderboard-controls">
