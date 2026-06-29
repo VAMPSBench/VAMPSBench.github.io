@@ -1,0 +1,430 @@
+{
+  "metrics": {
+    "analytical": {
+      "label": "R1 Analytical",
+      "direction": "higher",
+      "unit": "%",
+      "max": 100
+    },
+    "tool": {
+      "label": "R2 Tool-enabled",
+      "direction": "higher",
+      "unit": "%",
+      "max": 100
+    },
+    "judge": {
+      "label": "R2 Judge-filtered",
+      "direction": "higher",
+      "unit": "%",
+      "max": 100
+    }
+  },
+  "languages": [
+    {
+      "id": "en",
+      "label": "English"
+    },
+    {
+      "id": "fa",
+      "label": "Persian"
+    },
+    {
+      "id": "avg",
+      "label": "Average"
+    }
+  ],
+  "regimes": [
+    {
+      "id": "analytical",
+      "label": "R1 Analytical"
+    },
+    {
+      "id": "tool",
+      "label": "R2 Tool-enabled"
+    },
+    {
+      "id": "judge",
+      "label": "R2 Judge-filtered"
+    }
+  ],
+  "models": [
+    {
+      "id": "gemma3-12b",
+      "name": "Gemma3 12B",
+      "family": "Google",
+      "tier": "Small",
+      "en": {
+        "analytical": 68.3,
+        "tool": 39.0,
+        "judge": 33.9
+      },
+      "fa": {
+        "analytical": 64.7,
+        "tool": 43.6,
+        "judge": 37.6
+      },
+      "avg": {
+        "analytical": 66.5,
+        "tool": 41.3,
+        "judge": 35.75
+      }
+    },
+    {
+      "id": "ministral3-14b",
+      "name": "Ministral3 14B",
+      "family": "Mistral AI",
+      "tier": "Small",
+      "en": {
+        "analytical": 75.7,
+        "tool": 59.6,
+        "judge": 56.0
+      },
+      "fa": {
+        "analytical": 67.0,
+        "tool": 53.2,
+        "judge": 48.2
+      },
+      "avg": {
+        "analytical": 71.35,
+        "tool": 56.4,
+        "judge": 52.1
+      }
+    },
+    {
+      "id": "ministral3-8b",
+      "name": "Ministral3 8B",
+      "family": "Mistral AI",
+      "tier": "Small",
+      "en": {
+        "analytical": 67.4,
+        "tool": 58.7,
+        "judge": 50.9
+      },
+      "fa": {
+        "analytical": 56.9,
+        "tool": 50.5,
+        "judge": 46.8
+      },
+      "avg": {
+        "analytical": 62.15,
+        "tool": 54.6,
+        "judge": 48.85
+      }
+    },
+    {
+      "id": "nemotron-nano-12b-2-vl",
+      "name": "Nemotron Nano 12B 2 VL",
+      "family": "NVIDIA",
+      "tier": "Small",
+      "en": {
+        "analytical": 52.8,
+        "tool": 36.7,
+        "judge": 29.8
+      },
+      "fa": {
+        "analytical": 39.9,
+        "tool": 29.8,
+        "judge": 23.9
+      },
+      "avg": {
+        "analytical": 46.35,
+        "tool": 33.25,
+        "judge": 26.85
+      }
+    },
+    {
+      "id": "qwen2-5-vl-7b",
+      "name": "Qwen2.5-VL 7B",
+      "family": "Alibaba",
+      "tier": "Small",
+      "en": {
+        "analytical": 55.0,
+        "tool": 36.7,
+        "judge": 31.2
+      },
+      "fa": {
+        "analytical": 48.2,
+        "tool": 32.6,
+        "judge": 26.6
+      },
+      "avg": {
+        "analytical": 51.6,
+        "tool": 34.65,
+        "judge": 28.9
+      }
+    },
+    {
+      "id": "qwen3-vl-8b",
+      "name": "Qwen3-VL 8B",
+      "family": "Alibaba",
+      "tier": "Small",
+      "en": {
+        "analytical": 92.2,
+        "tool": 50.0,
+        "judge": 48.6
+      },
+      "fa": {
+        "analytical": 83.0,
+        "tool": 49.1,
+        "judge": 48.2
+      },
+      "avg": {
+        "analytical": 87.6,
+        "tool": 49.55,
+        "judge": 48.4
+      }
+    },
+    {
+      "id": "gemma3-27b",
+      "name": "Gemma3 27B",
+      "family": "Google",
+      "tier": "Medium",
+      "en": {
+        "analytical": 77.5,
+        "tool": 50.5,
+        "judge": 46.3
+      },
+      "fa": {
+        "analytical": 74.8,
+        "tool": 46.8,
+        "judge": 41.7
+      },
+      "avg": {
+        "analytical": 76.15,
+        "tool": 48.65,
+        "judge": 44.0
+      }
+    },
+    {
+      "id": "gemma4-26b-a4b",
+      "name": "Gemma4 26B-A4B",
+      "family": "Google",
+      "tier": "Medium",
+      "en": {
+        "analytical": 90.4,
+        "tool": 85.3,
+        "judge": 76.6
+      },
+      "fa": {
+        "analytical": 95.4,
+        "tool": 81.2,
+        "judge": 72.9
+      },
+      "avg": {
+        "analytical": 92.9,
+        "tool": 83.25,
+        "judge": 74.75
+      }
+    },
+    {
+      "id": "gemma4-31b",
+      "name": "Gemma4 31B",
+      "family": "Google",
+      "tier": "Medium",
+      "en": {
+        "analytical": 97.2,
+        "tool": 89.5,
+        "judge": 85.8
+      },
+      "fa": {
+        "analytical": 97.2,
+        "tool": 84.4,
+        "judge": 81.7
+      },
+      "avg": {
+        "analytical": 97.2,
+        "tool": 86.95,
+        "judge": 83.75
+      }
+    },
+    {
+      "id": "qwen3-vl-32b",
+      "name": "Qwen3-VL 32B",
+      "family": "Alibaba",
+      "tier": "Medium",
+      "en": {
+        "analytical": 92.2,
+        "tool": 74.3,
+        "judge": 71.6
+      },
+      "fa": {
+        "analytical": 84.4,
+        "tool": 71.6,
+        "judge": 69.7
+      },
+      "avg": {
+        "analytical": 88.3,
+        "tool": 72.95,
+        "judge": 70.65
+      }
+    },
+    {
+      "id": "qwen3-5-27b",
+      "name": "Qwen3.5 27B",
+      "family": "Alibaba",
+      "tier": "Medium",
+      "en": {
+        "analytical": 95.9,
+        "tool": 83.5,
+        "judge": 79.8
+      },
+      "fa": {
+        "analytical": 95.9,
+        "tool": 82.6,
+        "judge": 78.4
+      },
+      "avg": {
+        "analytical": 95.9,
+        "tool": 83.05,
+        "judge": 79.1
+      }
+    },
+    {
+      "id": "qwen3-5-35b-a3b",
+      "name": "Qwen3.5 35B-A3B",
+      "family": "Alibaba",
+      "tier": "Medium",
+      "en": {
+        "analytical": 64.7,
+        "tool": 76.2,
+        "judge": 72.0
+      },
+      "fa": {
+        "analytical": 85.8,
+        "tool": 76.6,
+        "judge": 70.6
+      },
+      "avg": {
+        "analytical": 75.25,
+        "tool": 76.4,
+        "judge": 71.3
+      }
+    },
+    {
+      "id": "claude-opus-4-7",
+      "name": "Claude Opus 4.7",
+      "family": "Anthropic",
+      "tier": "Frontier / Large",
+      "en": {
+        "analytical": 98.2,
+        "tool": 93.6,
+        "judge": 92.2
+      },
+      "fa": {
+        "analytical": 98.2,
+        "tool": 92.7,
+        "judge": 91.3
+      },
+      "avg": {
+        "analytical": 98.2,
+        "tool": 93.15,
+        "judge": 91.75
+      }
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "family": "Anthropic",
+      "tier": "Frontier / Large",
+      "en": {
+        "analytical": 98.2,
+        "tool": 88.5,
+        "judge": 86.2
+      },
+      "fa": {
+        "analytical": 95.9,
+        "tool": 88.5,
+        "judge": 88.1
+      },
+      "avg": {
+        "analytical": 97.05,
+        "tool": 88.5,
+        "judge": 87.15
+      }
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o",
+      "family": "OpenAI",
+      "tier": "Frontier / Large",
+      "en": {
+        "analytical": 49.1,
+        "tool": 49.5,
+        "judge": 48.2
+      },
+      "fa": {
+        "analytical": 45.9,
+        "tool": 49.5,
+        "judge": 49.1
+      },
+      "avg": {
+        "analytical": 47.5,
+        "tool": 49.5,
+        "judge": 48.65
+      }
+    },
+    {
+      "id": "gpt-5-4",
+      "name": "GPT-5.4",
+      "family": "OpenAI",
+      "tier": "Frontier / Large",
+      "en": {
+        "analytical": 89.0,
+        "tool": 66.5,
+        "judge": 55.0
+      },
+      "fa": {
+        "analytical": 89.5,
+        "tool": 70.6,
+        "judge": 56.4
+      },
+      "avg": {
+        "analytical": 89.25,
+        "tool": 68.55,
+        "judge": 55.7
+      }
+    },
+    {
+      "id": "gemini-2-5-flash",
+      "name": "Gemini 2.5 Flash",
+      "family": "Google",
+      "tier": "Frontier / Large",
+      "en": {
+        "analytical": 90.4,
+        "tool": 78.4,
+        "judge": 73.8
+      },
+      "fa": {
+        "analytical": 83.0,
+        "tool": 84.4,
+        "judge": 78.0
+      },
+      "avg": {
+        "analytical": 86.7,
+        "tool": 81.4,
+        "judge": 75.9
+      }
+    },
+    {
+      "id": "qwen3-5-397b-a17b",
+      "name": "Qwen3.5 397B-A17B",
+      "family": "Alibaba",
+      "tier": "Frontier / Large",
+      "en": {
+        "analytical": 97.2,
+        "tool": 88.5,
+        "judge": 86.7
+      },
+      "fa": {
+        "analytical": 96.8,
+        "tool": 88.5,
+        "judge": 88.1
+      },
+      "avg": {
+        "analytical": 97.0,
+        "tool": 88.5,
+        "judge": 87.4
+      }
+    }
+  ]
+}

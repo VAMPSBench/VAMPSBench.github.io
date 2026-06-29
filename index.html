@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VAMPS tests whether LLMs can construct useful plots and ground answers in visualization — 1,168 bilingual Iranian exam MCQs in English and Persian.">
+  <meta name="author" content="Amirhossein Dabiriaghdam, Shayan Vassef, et al.">
+  <meta name="theme-color" content="#2C1654">
+  <meta property="og:title" content="VAMPS">
+  <meta property="og:description" content="A benchmark for graph-assisted mathematics that tests whether models can construct useful plots and ground their answers in visualization.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/teaser.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>VAMPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-vamp">VAMP</span><span class="logo-s">S</span>
+      </a>
+      <div class="nav-actions">
+        <button class="theme-switch" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="theme-switch-seg active" data-theme-value="light">Light</span>
+          <span class="theme-switch-seg" data-theme-value="dark">Dark</span>
+        </button>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#benchmark">Benchmark</a></li>
+        <li><a href="#regimes">Regimes</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#leaderboard">Leaderboard</a></li>
+        <li><a href="#citation">Citation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-grid-pattern"></div>
+    </div>
+    <div class="container hero-layout">
+      <div class="hero-main">
+        <h1 class="hero-title">
+          <span class="title-vamp">VAMP</span><span class="title-s">S</span>
+        </h1>
+        <p class="hero-subtitle">A benchmark for graph-assisted mathematics that tests whether models can construct useful plots and ground their answers in visualization</p>
+
+        <div class="authors">
+          <p class="author-list">
+            <a href="https://arxiv.org/search/cs?searchtype=author&query=Dabiriaghdam,+A">Amirhossein Dabiriaghdam</a><sup>1</sup>,
+            <a href="https://arxiv.org/search/cs?searchtype=author&query=Vassef,+S">Shayan Vassef</a><sup>*2</sup>,
+            <a href="https://arxiv.org/search/cs?searchtype=author&query=Bakhtiari,+M">Mohammadreza Bakhtiari</a><sup>*3</sup>,
+            <a href="https://arxiv.org/search/cs?searchtype=author&query=Medghalchi,+Y">Yasamin Medghalchi</a><sup>*1</sup>,
+            <a href="https://arxiv.org/search/cs?searchtype=author&query=Hacihaliloglu,+I">Ilker Hacihaliloglu</a><sup>1</sup>,
+            <a href="https://arxiv.org/search/cs?searchtype=author&query=Ohannessian,+M">Mesrob Ohannessian</a><sup>2</sup>,
+            <a href="https://arxiv.org/search/cs?searchtype=author&query=Wang,+L">Lele Wang</a><sup>1</sup>,
+            <a href="https://arxiv.org/search/cs?searchtype=author&query=Carenini,+G">Giuseppe Carenini</a><sup>1</sup>
+          </p>
+          <p class="affiliations">
+            <sup>1</sup>University of British Columbia &nbsp;&nbsp;
+            <sup>2</sup>University of Illinois Chicago &nbsp;&nbsp;
+            <sup>3</sup>Stony Brook University
+          </p>
+          <p class="author-notes"><sup>*</sup>Equal contribution</p>
+        </div>
+
+        <div class="hero-stats hero-stats-4">
+          <div class="stat-item">
+            <span class="stat-number">1,168</span>
+            <span class="stat-label">QA pairs</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">18</span>
+            <span class="stat-label">Models</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Regimes</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">2</span>
+            <span class="stat-label">Languages</span>
+          </div>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="https://arxiv.org/pdf/2606.04244" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zM8 12h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+            Paper
+          </a>
+          <a href="https://github.com/vampsbenchmark/VAMPS" class="btn btn-secondary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A10.02 10.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            Code
+          </a>
+          <a href="https://huggingface.co/datasets/VAMPSBenchmark/VAMPS" class="btn btn-secondary" target="_blank" rel="noopener">
+            <img src="assets/images/huggingface_logo.png" alt="" width="18" height="18">
+            Dataset
+          </a>
+        </div>
+      </div>
+
+      <aside class="mini-leaderboard-card" id="mini-leaderboard">
+        <div class="mini-lb-header">
+          <h2 class="mini-lb-title">Top Models</h2>
+          <p class="mini-lb-subtitle">R1 Analytical · English</p>
+        </div>
+        <ol class="mini-lb-list" id="mini-lb-list">
+          <li class="mini-lb-skeleton"></li>
+          <li class="mini-lb-skeleton"></li>
+          <li class="mini-lb-skeleton"></li>
+          <li class="mini-lb-skeleton"></li>
+          <li class="mini-lb-skeleton"></li>
+        </ol>
+        <a href="#leaderboard" class="mini-lb-link">View full leaderboard &rarr;</a>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section teaser-section">
+      <div class="container">
+        <figure class="figure figure-hero">
+          <img src="assets/images/teaser.png" alt="VAMPS positioning relative to prior math benchmarks: agentic tool loop, self-generated plots, auditable traces" loading="lazy">
+          <figcaption>
+            <strong>Figure 1.</strong> VAMPS is the first bilingual Persian&ndash;English benchmark with an agentic Desmos tool loop and auditable traces,
+            evaluating whether models can <em>construct</em> useful graphs rather than only read fixed visuals.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="abstract" class="section">
+      <div class="container container-narrow">
+        <h2 class="section-title">Abstract</h2>
+        <div class="abstract-text">
+          <p>
+            We introduce <strong>VAMPS</strong> (<em>Visual-Assisted Mathematical Problem Solving</em>), a benchmark for graph-assisted mathematics.
+            It contains 1,168 multimodal, bilingual multiple-choice pairs from the Iranian University Entrance Exam (<em>Konkour</em>) and human-reviewed synthetic variants,
+            curated so that plotting reveals intersections, extrema, asymptotes, and related structure.
+          </p>
+          <p>
+            VAMPS tests whether models can <em>construct</em> a useful graph via Desmos and <em>ground</em> their answer in the resulting visualization.
+            Across a diverse set of models, direct analytical solving surprisingly outperforms tool-enabled visual solving,
+            even on problems where plotting is a natural strategy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Benchmark</h2>
+        <p class="section-lead">
+          218 seed questions from the Iranian University Entrance Exam (<em>Konkour</em>, 2016&ndash;2023) are manually verified in Persian and English,
+          then expanded with LLM-generated synthetic variants. Each item is a 4-option MCQ where graphing is a natural solution strategy.
+        </p>
+
+        <figure class="figure figure-medium">
+          <img src="assets/images/fig2_dataset.png" alt="VAMPS dataset construction pipeline and graph-mediated task families" loading="lazy">
+          <figcaption><strong>Figure 2.</strong> Iranian exam seed collection, bilingual verification, synthetic expansion, and representative task families (intersections, inverses, asymptotes, extrema).</figcaption>
+        </figure>
+
+        <h3 class="subsection-title">Question Samples</h3>
+
+        <div class="sample-trajectory">
+          <div class="sample-question-header">
+            <span class="sample-q-badge">Question 186 · English</span>
+            <p class="sample-question-text">What is the absolute minimum of <span class="math-expr">f(x) = 2x√(4−x²)</span> on <span class="math-expr">[−2, 2]</span>?</p>
+            <p class="sample-options"><strong>Options:</strong> (1)&nbsp;0 &nbsp;&nbsp; (2)&nbsp;−√2 &nbsp;&nbsp; (3)&nbsp;−4 &nbsp;&nbsp; (4)&nbsp;√2</p>
+          </div>
+
+          <div class="trajectory-steps">
+            <div class="trajectory-step">
+              <span class="step-label">1 · Tool call</span>
+              <p class="step-rationale"><em>Rationale:</em> &ldquo;Plot <span class="math-expr">f</span> to see minimum on <span class="math-expr">[−2, 2]</span>.&rdquo;</p>
+              <ul class="step-details">
+                <li>Expression: <span class="math-expr">2x√(4−x²)</span></li>
+                <li>Bounds: <span class="math-expr">[−3, 3] × [−6, 6]</span></li>
+                <li><code>label_extrema = true</code></li>
+              </ul>
+            </div>
+
+            <div class="trajectory-step">
+              <span class="step-label">2 · Generated screenshot</span>
+              <figure class="figure-inline figure-inline-sm">
+                <img src="assets/images/q186_screenshot.png" alt="Desmos plot of f(x)=2x√(4−x²) with labeled extremum at (−1.414, −4)" loading="lazy">
+              </figure>
+            </div>
+
+            <div class="trajectory-step trajectory-step-success">
+              <span class="step-label">3 · Final answer (correct)</span>
+              <p class="step-summary"><em>Summary:</em> Plotted <span class="math-expr">f(x) = 2x√(4−x²)</span>. Visible extremum label shows minimum at <span class="math-expr">(−1.414, −4)</span>.</p>
+              <p class="step-answer"><strong>Selected:</strong> <code>"3"</code> &nbsp; <strong>Ground truth:</strong> <code>"3"</code> &nbsp; <span class="step-check">✓</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-pills">
+          <span class="task-pill">Iranian Exam · English <em>218</em></span>
+          <span class="task-pill">Iranian Exam · Persian <em>218</em></span>
+          <span class="task-pill">Synthetic · English <em>366</em></span>
+          <span class="task-pill">Synthetic · Persian <em>366</em></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="regimes" class="section">
+      <div class="container">
+        <h2 class="section-title">Solving Regimes</h2>
+        <p class="section-lead">
+          Three complementary regimes isolate analytical reasoning, tool-mediated plot construction, and visual interpretation.
+        </p>
+        <div class="metric-chips metric-chips-centered">
+          <div class="metric-chip"><strong>R1 Analytical</strong> &mdash; solve from text/options only; no external tools</div>
+          <div class="metric-chip"><strong>R2 Tool-enabled</strong> &mdash; Desmos <code>desmos_plot</code> with auditable screenshots</div>
+          <div class="metric-chip metric-chip-wide"><strong>R3 Provided-visualization</strong> &mdash; fixed layered plots; visual evidence only</div>
+        </div>
+
+        <figure class="figure figure-medium">
+          <img src="assets/images/fig3_trajectory_hd.png" alt="End-to-end R2 trajectory from prompt to Desmos calls to answer extraction" loading="lazy">
+          <figcaption><strong>Figure 3.</strong> R2 tool-enabled trajectory: iterative Desmos calls, screenshot inspection, and strict option extraction.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Results</h2>
+        <p class="section-lead">
+          On the Iranian exam subset, R1 analytical solving consistently beats R2 tool-enabled solving.
+          Claude Opus 4.7 leads across all regimes; GPT-5.4 drops 23+ points from R1 to R2 despite strong symbolic ability.
+        </p>
+
+        <figure class="figure figure-medium">
+          <img src="assets/images/fig4_efficiency.png" alt="Performance-cost trade-off under R2 tool-enabled visual solving" loading="lazy">
+          <figcaption><strong>Figure 4.</strong> R2 accuracy vs. token cost. Higher token usage does not guarantee better tool-enabled performance.</figcaption>
+        </figure>
+
+        <div class="findings-grid findings-compact">
+          <div class="finding-card">
+            <h4>Tools can hurt</h4>
+            <p>GPT-5.4: 89.0% R1 &rarr; 66.5% R2 (English). Qwen3-VL 8B: 92.2% &rarr; 50.0%.</p>
+          </div>
+          <div class="finding-card">
+            <h4>R3 &lt; R1 for strong models</h4>
+            <p>Gemma4 31B: 97.2% analytical vs. 88.0% with provided visualizations.</p>
+          </div>
+          <div class="finding-card">
+            <h4>Reasoning-to-perception gap</h4>
+            <p>Failures span malformed tool calls, auto-label over-trust, and misread plot windows.</p>
+          </div>
+        </div>
+
+        <figure class="figure figure-compact">
+          <img src="assets/images/fig5_r3.png" alt="R3 analytical vs provided-visualization probe and visualization level distribution" loading="lazy">
+          <figcaption><strong>Figure 5.</strong> R3 diagnostic probe: even curated visualizations often fall below the analytical baseline.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="section">
+      <div class="container">
+        <h2 class="section-title">Leaderboard</h2>
+        <p class="section-lead">Iranian exam-subset accuracy for all 18 evaluated models. Judge = VLM-as-judge filtered R2 accuracy.</p>
+
+        <div id="leaderboard-full" class="leaderboard">
+          <div class="leaderboard-controls">
+            <div class="control-group control-search">
+              <label for="lb-search">Search</label>
+              <input type="search" id="lb-search" placeholder="Filter by model name…" autocomplete="off">
+            </div>
+            <div class="control-group">
+              <label for="lb-regime">Regime</label>
+              <select id="lb-regime"></select>
+            </div>
+            <div class="control-group">
+              <label for="lb-language">Language</label>
+              <select id="lb-language"></select>
+            </div>
+          </div>
+
+          <div class="leaderboard-meta">
+            <span id="lb-count"></span>
+            <span class="leaderboard-hint">Profile: R1 · R2 · Judge for selected language</span>
+          </div>
+
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th data-sort="rank" class="col-rank">#</th>
+                  <th data-sort="name" class="col-model">Model</th>
+                  <th class="col-profile">Regime Profile</th>
+                  <th data-sort="score" id="lb-score-header" class="col-score sort-active sort-desc">R1 Analytical (English)</th>
+                </tr>
+              </thead>
+              <tbody id="lb-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="section section-alt">
+      <div class="container container-narrow">
+        <h2 class="section-title">Citation</h2>
+        <div class="bibtex-block">
+          <button class="copy-btn" id="copy-bibtex" aria-label="Copy BibTeX to clipboard">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+            <span>Copy</span>
+          </button>
+          <pre id="bibtex"><code>@misc{dabiriaghdam2026vamps,
+  title={VAMPS: Visual-Assisted Mathematical Problem Solving Benchmark},
+  author={Amirhossein Dabiriaghdam and Shayan Vassef and Mohammadreza Bakhtiari and Yasamin Medghalchi and Ilker Hacihaliloglu and Mesrob Ohannessian and Lele Wang and Giuseppe Carenini},
+  year={2026},
+  eprint={2606.04244},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2606.04244}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-brand">
+        <span class="logo-vamp">VAMP</span><span class="logo-s">S</span>
+      </p>
+      <p class="footer-affil">VAMPS Research Team &middot; &copy; 2026</p>
+      <p class="footer-links">
+        <a href="https://arxiv.org/abs/2606.04244" target="_blank" rel="noopener">Paper</a>
+        <a href="https://github.com/vampsbenchmark/VAMPS" target="_blank" rel="noopener">Code</a>
+        <a href="https://huggingface.co/datasets/VAMPSBenchmark/VAMPS" target="_blank" rel="noopener">Dataset</a>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>
