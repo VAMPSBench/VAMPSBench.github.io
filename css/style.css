@@ -253,13 +253,9 @@ img {
   margin-bottom: 6px;
 }
 
-.author-list a {
+.author-list .author-name {
   color: var(--text);
   font-weight: 600;
-}
-
-.author-list a:hover {
-  color: var(--teal);
 }
 
 .author-list sup {
@@ -1629,12 +1625,8 @@ img {
   color: var(--text-muted);
 }
 
-[data-theme="dark"] .author-list a {
+[data-theme="dark"] .author-list .author-name {
   color: var(--text);
-}
-
-[data-theme="dark"] .author-list a:hover {
-  color: var(--teal);
 }
 
 [data-theme="dark"] .btn-secondary {
