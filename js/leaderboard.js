@@ -110,8 +110,15 @@ function scoreColor(intensity) {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-function renderRegimeBars(model) {
-  const data = getLangData(model);
+function getLangScores(model, language = state.language) {
+  if (language === 'avg') return model.avg;
+  return model[language];
+}
+
+function renderRegimeBars(model, opts = {}) {
+  const language = opts.language ?? state.language;
+  const activeRegime = opts.activeRegime ?? state.regime;
+  const data = getLangScores(model, language);
   if (!data) return '<span class="lb-no-profile">—</span>';
 
   const values = REGIME_KEYS.map(k => data[k] ?? null);
@@ -122,14 +129,15 @@ function renderRegimeBars(model) {
       return `<div class="cat-bar-item"><span class="cat-bar-label">${REGIME_SHORT[i]}</span><div class="cat-bar-track"></div></div>`;
     }
     const pct = Math.min(v, 100);
-    const active = REGIME_KEYS[i] === state.regime ? ' cat-bar-active' : '';
+    const active = REGIME_KEYS[i] === activeRegime ? ' cat-bar-active' : '';
     return `<div class="cat-bar-item${active}" title="${REGIME_SHORT[i]}: ${v.toFixed(1)}%">
       <span class="cat-bar-label">${REGIME_SHORT[i]}</span>
       <div class="cat-bar-track"><span class="cat-bar-fill" style="width:${pct}%"></span></div>
     </div>`;
   }).join('');
 
-  return `<div class="cat-bars regime-bars">${bars}</div>`;
+  const wrapClass = opts.compact ? 'cat-bars regime-bars mini-regime-bars' : 'cat-bars regime-bars';
+  return `<div class="${wrapClass}">${bars}</div>`;
 }
 
 function renderLanguageBars(model) {
@@ -172,22 +180,31 @@ function renderMiniLeaderboard(data) {
   if (!list) return;
 
   const saved = { ...state };
-  state.regime = 'analytical';
-  state.language = 'en';
+  const miniRegime = 'tool';
+  const miniLanguage = 'en';
+  state.regime = miniRegime;
+  state.language = miniLanguage;
+
+  const regimeLabel = data.regimes.find(r => r.id === miniRegime)?.label ?? 'R2 Tool-enabled';
+  const langLabel = data.languages.find(l => l.id === miniLanguage)?.label ?? 'English';
+  const subtitle = document.getElementById('mini-lb-subtitle');
+  if (subtitle) subtitle.textContent = `${regimeLabel} · ${langLabel}`;
 
   const top = [...data.models]
     .filter(m => getScore(m) !== null)
     .sort((a, b) => getScore(b) - getScore(a))
     .slice(0, MINI_TOP_N);
 
-  const maxScore = getScore(top[0]) || 100;
-
   list.innerHTML = top.map((model, i) => {
     const score = getScore(model);
-    const pct = (score / maxScore) * 100;
     const rank = i + 1;
     const rankClass = rank === 1 ? 'mini-rank-1' : rank === 2 ? 'mini-rank-2' : rank === 3 ? 'mini-rank-3' : '';
     const familyColor = FAMILY_COLORS[model.family] || '#888';
+    const regimeBars = renderRegimeBars(model, {
+      language: miniLanguage,
+      activeRegime: miniRegime,
+      compact: true,
+    });
 
     return `<li class="mini-lb-item ${rankClass}">
       <span class="mini-lb-rank">${rank}</span>
@@ -196,7 +213,7 @@ function renderMiniLeaderboard(data) {
           <span class="mini-lb-name"><span class="model-dot" style="background:${familyColor}"></span>${model.name}</span>
           <span class="mini-lb-score">${score.toFixed(1)}%</span>
         </div>
-        <span class="mini-lb-bar-track"><span class="mini-lb-bar" style="width: ${pct}%"></span></span>
+        <div class="mini-lb-regimes">${regimeBars}</div>
       </div>
     </li>`;
   }).join('');
