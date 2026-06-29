@@ -309,10 +309,20 @@ img {
   line-height: 1.1;
 }
 
-.stat-number.stat-lang {
-  font-size: 1.2rem;
-  letter-spacing: 0.06em;
-  text-transform: lowercase;
+.stat-lang-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-lang-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--teal);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .stat-label {
