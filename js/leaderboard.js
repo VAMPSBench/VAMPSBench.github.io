@@ -195,16 +195,14 @@ function renderMiniLeaderboard(data) {
     .sort((a, b) => getScore(b) - getScore(a))
     .slice(0, MINI_TOP_N);
 
+  const maxScore = getScore(top[0]) || 100;
+
   list.innerHTML = top.map((model, i) => {
     const score = getScore(model);
+    const pct = (score / maxScore) * 100;
     const rank = i + 1;
     const rankClass = rank === 1 ? 'mini-rank-1' : rank === 2 ? 'mini-rank-2' : rank === 3 ? 'mini-rank-3' : '';
     const familyColor = FAMILY_COLORS[model.family] || '#888';
-    const regimeBars = renderRegimeBars(model, {
-      language: miniLanguage,
-      activeRegime: miniRegime,
-      compact: true,
-    });
 
     return `<li class="mini-lb-item ${rankClass}">
       <span class="mini-lb-rank">${rank}</span>
@@ -213,7 +211,7 @@ function renderMiniLeaderboard(data) {
           <span class="mini-lb-name"><span class="model-dot" style="background:${familyColor}"></span>${model.name}</span>
           <span class="mini-lb-score">${score.toFixed(1)}%</span>
         </div>
-        <div class="mini-lb-regimes">${regimeBars}</div>
+        <span class="mini-lb-bar-track"><span class="mini-lb-bar" style="width: ${pct}%"></span></span>
       </div>
     </li>`;
   }).join('');

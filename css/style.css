@@ -503,24 +503,8 @@ img {
   transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mini-lb-regimes {
-  margin-top: 2px;
-}
-
-.mini-regime-bars {
-  gap: 4px;
-}
-
-.mini-regime-bars .cat-bar-label {
-  font-size: 0.55rem;
-}
-
-.mini-regime-bars .cat-bar-track {
-  height: 4px;
-}
-
 .mini-lb-skeleton {
-  height: 58px;
+  height: 52px;
   border-radius: var(--radius-sm);
   background: linear-gradient(90deg, var(--border-light) 25%, #f5f8fc 50%, var(--border-light) 75%);
   background-size: 200% 100%;
