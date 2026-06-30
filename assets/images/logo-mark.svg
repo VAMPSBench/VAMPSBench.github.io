@@ -1,12 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VAMPS mark">
+  <defs>
+    <linearGradient id="mark-curve" x1="14" y1="20" x2="54" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3D4F56"/>
+      <stop offset="45%" stop-color="#2F3E46"/>
+      <stop offset="72%" stop-color="#C45C3E"/>
+      <stop offset="100%" stop-color="#2F3E46"/>
+    </linearGradient>
+    <linearGradient id="mark-area" x1="28" y1="18" x2="28" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C45C3E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#C45C3E" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="mark-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(28.7 43.5) scale(10)">
+      <stop offset="0%" stop-color="#E07A5F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E07A5F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="mark-plot">
+      <rect x="8" y="10" width="52" height="42" rx="7"/>
+    </clipPath>
+  </defs>
+
   <rect width="64" height="64" fill="none"/>
-  <path d="M10 50 V18" stroke="#2F3E46" stroke-width="2.2" stroke-linecap="round" opacity="0.22"/>
-  <path d="M10 50 H54" stroke="#2F3E46" stroke-width="2.2" stroke-linecap="round" opacity="0.22"/>
-  <path d="M14 28 C22 44, 30 48, 36 38 S48 18, 54 24" fill="none" stroke="#2F3E46" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="28.7" cy="43.5" r="4.2" fill="#C45C3E"/>
-  <circle cx="28.7" cy="43.5" r="7.5" fill="#C45C3E" opacity="0.18"/>
-  <rect x="44" y="20" width="3.5" height="3.5" rx="0.6" fill="#E07A5F"/>
-  <rect x="50" y="14" width="2.8" height="2.8" rx="0.5" fill="#2F3E46" opacity="0.45"/>
-  <rect x="53" y="22" width="2.4" height="2.4" rx="0.5" fill="#3D4F56" opacity="0.35"/>
-  <circle cx="48" cy="26" r="1.6" fill="#E07A5F" opacity="0.75"/>
+  <rect x="8" y="10" width="52" height="42" rx="7" fill="#FAF7F2" stroke="#E5DFD6" stroke-width="1"/>
+  <g clip-path="url(#mark-plot)">
+    <line x1="10" y1="22" x2="58" y2="22" stroke="#2F3E46" stroke-width="0.8" opacity="0.06"/>
+    <line x1="10" y1="34" x2="58" y2="34" stroke="#2F3E46" stroke-width="0.8" opacity="0.06"/>
+    <line x1="10" y1="46" x2="58" y2="46" stroke="#2F3E46" stroke-width="0.8" opacity="0.08"/>
+    <path d="M14 28 C22 44, 30 48, 36 38 S48 18, 54 24 L54 50 L14 50 Z" fill="url(#mark-area)"/>
+    <path d="M14 28 C22 44, 30 48, 36 38 S48 18, 54 24" fill="none" stroke="url(#mark-curve)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="10" y1="43.5" x2="28.7" y2="43.5" stroke="#C45C3E" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.35"/>
+    <line x1="28.7" y1="43.5" x2="28.7" y2="50" stroke="#C45C3E" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.35"/>
+    <circle cx="28.7" cy="43.5" r="9" fill="url(#mark-glow)"/>
+    <circle cx="28.7" cy="43.5" r="4.2" fill="#C45C3E"/>
+    <circle cx="28.7" cy="43.5" r="5.8" fill="none" stroke="#E07A5F" stroke-width="1.1" opacity="0.55"/>
+    <circle cx="27.4" cy="42.2" r="1.2" fill="#FFF8F4" opacity="0.85"/>
+    <circle cx="39" cy="31" r="1.8" fill="#E07A5F" opacity="0.9"/>
+    <rect x="43.5" y="23" width="3" height="3" rx="0.6" fill="#C45C3E" opacity="0.75"/>
+    <rect x="48" y="17.5" width="2.4" height="2.4" rx="0.5" fill="#2F3E46" opacity="0.3"/>
+    <circle cx="51.5" cy="21" r="1.4" fill="#E07A5F" opacity="0.65"/>
+  </g>
+  <path d="M10 50 V14" stroke="#2F3E46" stroke-width="2" stroke-linecap="round" opacity="0.28"/>
+  <path d="M10 50 H58" stroke="#2F3E46" stroke-width="2" stroke-linecap="round" opacity="0.28"/>
+  <circle cx="10" cy="50" r="1.5" fill="#2F3E46" opacity="0.2"/>
 </svg>
