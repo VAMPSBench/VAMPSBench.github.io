@@ -84,6 +84,47 @@ img {
   color: var(--teal);
 }
 
+.site-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.site-logo-nav {
+  height: 38px;
+  max-width: min(168px, 46vw);
+}
+
+.hero-title-logo {
+  margin-bottom: 18px;
+  line-height: 0;
+}
+
+.site-logo-hero {
+  max-width: min(400px, 100%);
+}
+
+.footer-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  line-height: 1;
+}
+
+.site-logo-mark {
+  display: block;
+  width: 36px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.footer-brand-text {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
 /* Navigation */
 .nav {
   position: fixed;
@@ -114,6 +155,8 @@ img {
 }
 
 .nav-logo {
+  display: inline-flex;
+  align-items: center;
   font-weight: 800;
   font-size: 1.1rem;
   letter-spacing: -0.03em;
@@ -861,9 +904,7 @@ img {
 }
 
 .footer-brand {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .footer-affil {

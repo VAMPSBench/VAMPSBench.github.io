@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" role="img" aria-label="VAMPS">
+  <g transform="translate(4, 4)">
+    <path d="M10 50 V14" stroke="#2F3E46" stroke-width="2.4" stroke-linecap="round" opacity="0.22"/>
+    <path d="M10 50 H58" stroke="#2F3E46" stroke-width="2.4" stroke-linecap="round" opacity="0.22"/>
+    <path d="M14 28 C22 44, 30 48, 36 38 S 48 18, 54 24" fill="none" stroke="#2F3E46" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="36" cy="38" r="4.5" fill="#C45C3E"/>
+    <circle cx="36" cy="38" r="8" fill="#C45C3E" opacity="0.16"/>
+    <rect x="44" y="20" width="4" height="4" rx="0.7" fill="#E07A5F"/>
+    <rect x="50" y="14" width="3.2" height="3.2" rx="0.6" fill="#2F3E46" opacity="0.42"/>
+    <rect x="54" y="22" width="2.8" height="2.8" rx="0.5" fill="#3D4F56" opacity="0.34"/>
+    <circle cx="48" cy="26" r="1.8" fill="#E07A5F" opacity="0.8"/>
+  </g>
+  <text x="78" y="48" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.2">
+    <tspan fill="#2F3E46">VAMP</tspan><tspan fill="#C45C3E">S</tspan>
+  </text>
+</svg>

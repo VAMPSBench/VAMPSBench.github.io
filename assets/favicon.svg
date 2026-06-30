@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="VAMPS">
   <rect width="32" height="32" rx="8" fill="#2F3E46"/>
-  <text x="16" y="22" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#E07A5F">V</text>
+  <path d="M6 24 V10" stroke="#FAF7F2" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/>
+  <path d="M6 24 H26" stroke="#FAF7F2" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/>
+  <path d="M8 16 C11 21, 14 22, 16 18 S 20 12, 23 14" fill="none" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="16" cy="18" r="2.2" fill="#E07A5F"/>
+  <rect x="20" y="12" width="2" height="2" rx="0.3" fill="#F4B89A"/>
 </svg>
