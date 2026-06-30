@@ -1,0 +1,44 @@
+{
+  "samples": [
+    {
+      "id": "q186",
+      "badge": "Question 186 · English",
+      "outcome": "success",
+      "outcomeLabel": "Correct",
+      "questionHtml": "What is the absolute minimum of <span class=\"math-expr\">f(x) = 2x√(4−x²)</span> on <span class=\"math-expr\">[−2, 2]</span>?",
+      "optionsHtml": "<strong>Options:</strong> (1)&nbsp;0 &nbsp;&nbsp; (2)&nbsp;−√2 &nbsp;&nbsp; (3)&nbsp;−4 &nbsp;&nbsp; (4)&nbsp;√2",
+      "rationaleHtml": "<em>Rationale:</em> &ldquo;Plot <span class=\"math-expr\">f</span> to see minimum on <span class=\"math-expr\">[−2, 2]</span>.&rdquo;",
+      "toolDetails": [
+        "Expression: <span class=\"math-expr\">2x√(4−x²)</span>",
+        "Bounds: <span class=\"math-expr\">[−3, 3] × [−6, 6]</span>",
+        "<code>label_extrema = true</code>"
+      ],
+      "screenshot": "assets/images/q186_screenshot.png",
+      "screenshotAlt": "Desmos plot of f(x)=2x√(4−x²) with labeled extremum at (−1.414, −4)",
+      "finalStepLabel": "3 · Final answer (correct)",
+      "summaryHtml": "<em>Summary:</em> Plotted <span class=\"math-expr\">f(x) = 2x√(4−x²)</span>. Visible extremum label shows minimum at <span class=\"math-expr\">(−1.414, −4)</span>.",
+      "selected": "3",
+      "groundTruth": "3"
+    },
+    {
+      "id": "q199",
+      "badge": "Question 199 · English",
+      "outcome": "failure",
+      "outcomeLabel": "Incorrect · sign / quadrant misread",
+      "questionHtml": "If <span class=\"math-expr\">π/2 &lt; x &lt; π</span>, evaluate <span class=\"math-expr\">(tan x) / √(1+tan²x) · (1/sin x − sin x)</span>.",
+      "optionsHtml": "<strong>Options:</strong> (1)&nbsp;−cos²<span class=\"math-expr\">x</span> &nbsp;&nbsp; (2)&nbsp;−cos <span class=\"math-expr\">x</span> &nbsp;&nbsp; (3)&nbsp;cos²<span class=\"math-expr\">x</span> &nbsp;&nbsp; (4)&nbsp;cos <span class=\"math-expr\">x</span>",
+      "rationaleHtml": "<em>Rationale:</em> &ldquo;Compare expression with <span class=\"math-expr\">cos²x</span>, <span class=\"math-expr\">−cos²x</span>, <span class=\"math-expr\">cos x</span>.&rdquo;",
+      "toolDetails": [
+        "Expressions: target &amp; candidate curves",
+        "Bounds: <span class=\"math-expr\">[1.5, 3.2] × [−1.2, 1.2]</span>",
+        "Two plots issued; second screenshot shown"
+      ],
+      "screenshot": "assets/images/q199_screenshot.png",
+      "screenshotAlt": "Desmos plot comparing trigonometric expression with cos x and cos²x on (π/2, π)",
+      "finalStepLabel": "3 · Final answer (incorrect)",
+      "summaryHtml": "<em>Summary:</em> &ldquo;Blue expression curve appears to coincide with <span class=\"math-expr\">cos x</span>, both reaching −1 near <span class=\"math-expr\">x = π</span>.&rdquo;",
+      "selected": "4",
+      "groundTruth": "1"
+    }
+  ]
+}
