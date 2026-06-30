@@ -22,6 +22,7 @@ function renderSample(sample) {
           <span class="sample-q-badge">${sample.badge}</span>
           <span class="sample-outcome sample-outcome-${sample.outcome}">${sample.outcomeLabel}</span>
         </div>
+        <p class="sample-model-meta">${sample.regime} &middot; <strong>${sample.model}</strong></p>
         <p class="sample-question-text">${sample.questionHtml}</p>
         <p class="sample-options">${sample.optionsHtml}</p>
       </div>

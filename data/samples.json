@@ -3,6 +3,8 @@
     {
       "id": "q186",
       "badge": "Question 186 · English",
+      "model": "Claude Opus 4.7",
+      "regime": "R2 Tool-enabled",
       "outcome": "success",
       "outcomeLabel": "Correct",
       "questionHtml": "What is the absolute minimum of <span class=\"math-expr\">f(x) = 2x√(4−x²)</span> on <span class=\"math-expr\">[−2, 2]</span>?",
@@ -23,6 +25,8 @@
     {
       "id": "q199",
       "badge": "Question 199 · English",
+      "model": "Claude Opus 4.7",
+      "regime": "R2 Tool-enabled",
       "outcome": "failure",
       "outcomeLabel": "Incorrect · sign / quadrant misread",
       "questionHtml": "If <span class=\"math-expr\">π/2 &lt; x &lt; π</span>, evaluate <span class=\"math-expr\">(tan x) / √(1+tan²x) · (1/sin x − sin x)</span>.",
