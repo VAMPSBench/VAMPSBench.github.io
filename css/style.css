@@ -1545,10 +1545,6 @@ img {
   margin-bottom: 14px;
 }
 
-.sample-q-badge {
-  margin-bottom: 0;
-}
-
 .sample-outcome {
   display: inline-block;
   font-size: 0.68rem;
@@ -1587,6 +1583,7 @@ img {
   background: var(--navy);
   padding: 5px 12px;
   border-radius: 999px;
+  margin-bottom: 0;
 }
 
 .sample-question-text,
