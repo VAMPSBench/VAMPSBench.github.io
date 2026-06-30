@@ -174,8 +174,21 @@
         <h2 class="section-title">Benchmark</h2>
         <p class="section-lead">
           218 seed questions from the Iranian University Entrance Exam (<em>Konkour</em>, 2016&ndash;2023) are manually verified in Persian and English,
-          then expanded with LLM-generated synthetic variants. Each item is a 4-option MCQ where graphing is a natural solution strategy.
+          then expanded with human-reviewed synthetic variants. Each item is a 4-option MCQ where graphing is a natural solution strategy.
         </p>
+
+        <div class="dataset-breakdown">
+          <div class="task-pills">
+            <span class="task-pill">Konkour · English <em>218</em></span>
+            <span class="task-pill">Konkour · Persian <em>218</em></span>
+            <span class="task-pill">Synthetic · English <em>366</em></span>
+            <span class="task-pill">Synthetic · Persian <em>366</em></span>
+          </div>
+          <p class="dataset-breakdown-note">
+            Synthetic variants were generated with <strong>Claude Opus 4.7</strong>, <strong>GPT-5.4</strong>, and <strong>Gemini 3.1 Pro</strong>, then human-reviewed for mathematical validity.
+            Konkour English translations use GPT-5.4.
+          </p>
+        </div>
 
         <figure class="figure figure-medium">
           <img src="assets/images/fig2_dataset.png" alt="VAMPS dataset construction pipeline and graph-mediated task families" loading="lazy">
@@ -194,13 +207,6 @@
             <button type="button" class="sample-pager-btn" id="sample-next" aria-label="Next sample">→</button>
           </div>
           <div id="sample-trajectory-root" aria-live="polite"></div>
-        </div>
-
-        <div class="task-pills">
-          <span class="task-pill">Konkour · English <em>218</em></span>
-          <span class="task-pill">Konkour · Persian <em>218</em></span>
-          <span class="task-pill">Synthetic · English <em>366</em></span>
-          <span class="task-pill">Synthetic · Persian <em>366</em></span>
         </div>
       </div>
     </section>
